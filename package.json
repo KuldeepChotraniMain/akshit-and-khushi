@@ -25,6 +25,7 @@
     "@fontsource/great-vibes": "^5.3.1",
     "@playwright/test": "^1.66.0",
     "@sveltejs/adapter-node": "^6.0.7",
+    "@sveltejs/adapter-vercel": "^7.0.5",
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^26.6.12",
@@ -38,5 +39,8 @@
   },
   "imports": {
     "#lib/*": "./src/lib/*"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
   }
 }

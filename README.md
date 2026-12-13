@@ -27,3 +27,12 @@ Run `npm run responses` privately on the server with the same RSVP_DB_PATH to vi
 ## Checks
 
 Run `npm run check`, `npm run build`, then `npm test`. Playwright uses installed Chrome on localhost with an isolated SQLite database under test-results. The tests exercise the opening sequence, motion preferences, mobile and desktop layouts, rendered door frames, music playback, outfit selection, gallery controls, venue links, sealed note, event times, calendar, form validation, failed submissions and both attendance choices.
+
+
+## Vercel
+
+The Vercel build uses adapter-vercel and writes the Build Output API bundle to .vercel/output. vercel.json selects the SvelteKit preset and this output directory. The local build continues to use adapter-node.
+
+Connect a private Vercel Blob store to this project in Storage before collecting RSVPs. Make its BLOB_READ_WRITE_TOKEN available to the Production and Preview environments, then redeploy. Each reply is saved as a private JSON file under rsvps/ with a unique name. No success confirmation is shown if storage fails. View or download replies privately through the store dashboard. The local responses command only reads local SQLite submissions.
+
+If the project dashboard has old overrides, select SvelteKit, use npm run build, and disable the Output Directory override that says public. Never point it at static, which contains assets without the server routes.
