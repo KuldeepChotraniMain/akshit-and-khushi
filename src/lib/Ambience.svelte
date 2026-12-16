@@ -10,6 +10,15 @@
       playing = false;
     });
   }
+
+  export function pauseForVideo() {
+    const wasPlaying = !audio.paused;
+    audio.pause();
+    return () => {
+      if (wasPlaying) start();
+    };
+  }
+
   function toggle() {
     manuallyPaused = !audio.paused;
     if (manuallyPaused) audio.pause();
