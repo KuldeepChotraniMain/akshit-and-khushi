@@ -1,6 +1,7 @@
 <script lang="ts">
   import { wedding, first, second } from './wedding';
   import Ornament from './Ornament.svelte';
+
   const photos = wedding.photos;
   let index = $state(0);
   let viewer = $state<HTMLDialogElement>();

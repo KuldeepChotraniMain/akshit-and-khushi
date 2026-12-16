@@ -11,6 +11,7 @@
   import Attire from '#lib/Attire.svelte';
   import Location from '#lib/Location.svelte';
   import Story from '#lib/Story.svelte';
+  import Instagram from '#lib/Instagram.svelte';
   import Rsvp from '#lib/Rsvp.svelte';
   import './site.css';
 
@@ -124,6 +125,7 @@
         <Attire />
         <Location />
         <Story />
+        <Instagram pauseMusic={() => music.pauseForVideo()} />
         <Rsvp />
         <section class="thanks floral">
           <div class="reveal">
