@@ -31,6 +31,7 @@ for (const [width, height] of [
       'Save the Date',
       'Wedding Location',
       'Our Story',
+      'Instagram',
       'RSVP',
       'Thank You'
     ]);
@@ -148,11 +149,132 @@ test('one continuous entrance with music, directions and photos', async ({ page 
   );
   const ics = (await (await page.request.get('/wedding.ics')).text()).replace(/\r\n /g, '');
   expect(ics.match(/LOCATION:Rupis Resort/g)?.length).toBe(2);
-  await page.getByLabel('View photo 2').click();
-  await page.getByLabel('Enlarge photo').click();
-  await expect(page.locator('dialog img')).toHaveAttribute('src', '/photos/lakeside.webp');
+  const story = page
+    .locator('.story')
+    .filter({ has: page.getByRole('heading', { name: 'Our Story' }) });
+  const instagram = page.getByRole('region', { name: 'Instagram' });
+  await expect(instagram.getByRole('link', { name: 'Follow' })).toHaveAttribute(
+    'href',
+    'https://www.instagram.com/akshitfoundhiskhushi/'
+  );
+  await expect(instagram.getByRole('link', { name: 'Message' })).toHaveAttribute(
+    'href',
+    'https://ig.me/m/akshitfoundhiskhushi'
+  );
+  await expect(instagram.getByRole('link', { name: 'Reels' })).toHaveAttribute(
+    'href',
+    'https://www.instagram.com/akshitfoundhiskhushi/reels/'
+  );
+  const postButtons = instagram.getByRole('list', { name: 'Wedding posts' }).getByRole('button');
+  const postViewer = instagram.getByRole('dialog', { name: 'Instagram post' });
+  await expect(postButtons).toHaveCount(5);
+  const invitationUrl = page.url();
+  const [firstPost, secondPost, birthdayPost, diwaliPost, monogramPost] = await postButtons.all();
+  await firstPost.click();
+  const reel = postViewer.getByLabel('And just like that, forever has a date!');
+  await expect(reel).toHaveAttribute('src', '/instagram/forever-has-a-date.mp4');
+  await expect(reel).toHaveJSProperty('paused', false);
+  await expect
+    .poll(() => reel.evaluate((video: HTMLVideoElement) => video.currentTime))
+    .toBeGreaterThan(0);
+  await expect(page.locator('audio')).toHaveJSProperty('paused', true);
+  await expect(postViewer.getByText('Hamza Malik, Zain Zohaib · Alfaaz')).toBeVisible();
+  await postViewer.getByRole('button', { name: 'Mute', exact: true }).click();
+  await expect(reel).toHaveJSProperty('muted', true);
+  await postViewer.getByRole('button', { name: 'Pause', exact: true }).click();
+  await expect(reel).toHaveJSProperty('paused', true);
+  await postViewer.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(reel).toHaveJSProperty('paused', false);
+  const postActions = postViewer.getByRole('group', { name: 'Post actions' });
+  const like = postActions.getByRole('button', { name: 'Like', exact: true });
+  const save = postActions.getByRole('button', { name: 'Save post' });
+  await expect(like).toHaveText('706');
+  await like.click();
+  await expect(like).toHaveAttribute('aria-pressed', 'true');
+  await expect(like).toHaveText('707');
+  await save.click();
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await expect(postActions.getByRole('link', { name: 'Comment on Instagram' })).toHaveAttribute(
+    'href',
+    'https://www.instagram.com/akshitfoundhiskhushi/'
+  );
+  await expect(postActions.getByRole('link', { name: 'Repost on Instagram' })).toHaveText('19');
+  await postViewer.getByRole('button', { name: 'Back to posts' }).click();
+  await expect(reel).toHaveCount(0);
+  await expect(page.locator('audio')).toHaveJSProperty('paused', false);
+  await expect(firstPost).toBeFocused();
+  await secondPost.click();
+  const secondReel = postViewer.getByLabel('And so, the wedding festivities begin');
+  await expect(secondReel).toHaveAttribute('src', '/instagram/wedding-festivities.mp4');
+  await expect
+    .poll(() => secondReel.evaluate((video: HTMLVideoElement) => video.currentTime))
+    .toBeGreaterThan(0);
+  await expect(postViewer.getByText('Udaipur, Rajasthan')).toBeVisible();
+  await expect(like).toHaveText('149');
+  await expect(like).toHaveAttribute('aria-pressed', 'false');
+  await expect(save).toHaveAttribute('aria-pressed', 'false');
+  await expect(postActions.getByRole('link', { name: 'Comment on Instagram' })).toHaveText('4');
+  await expect(postActions.getByRole('link', { name: 'Repost on Instagram' })).toHaveText('8');
+  await expect(postActions.getByRole('button', { name: 'Share invitation' })).toHaveText('15');
+  await postViewer.getByRole('button', { name: 'Back to posts' }).click();
+  await expect(secondReel).toHaveCount(0);
+  await birthdayPost.click();
+  const carousel = postViewer.getByRole('region', { name: 'Birthday photo carousel' });
+  const photos = carousel.getByRole('img');
+  const photoDots = postViewer
+    .getByRole('group', { name: 'Choose birthday photo' })
+    .getByRole('button');
+  await expect(photos).toHaveCount(5);
+  await expect(like).toHaveText('336');
+  await expect(postActions.getByRole('link', { name: 'Comment on Instagram' })).toHaveText('25');
+  await expect(photoDots.first()).toHaveAttribute('aria-current', 'true');
+  await postViewer.getByRole('button', { name: 'Next photo' }).click();
+  await expect(photoDots.nth(1)).toHaveAttribute('aria-current', 'true');
+  await postViewer.getByRole('button', { name: 'Next photo' }).press('ArrowLeft');
+  await expect(photoDots.first()).toHaveAttribute('aria-current', 'true');
+  await photoDots.last().click();
+  await expect(photoDots.last()).toHaveAttribute('aria-current', 'true');
+  await expect(photos.last()).toBeInViewport();
+  await photos.last().evaluate((photo: HTMLImageElement) => photo.decode());
+  await postViewer.getByRole('button', { name: 'Back to posts' }).click();
+  await birthdayPost.click();
+  await expect(photoDots.first()).toHaveAttribute('aria-current', 'true');
+  await postViewer.getByRole('button', { name: 'Back to posts' }).click();
+  await diwaliPost.click();
+  const diwaliReel = postViewer.getByLabel('Last Diwali at home');
+  await expect(diwaliReel).toHaveAttribute('src', '/instagram/last-diwali-at-home.mp4');
+  await expect
+    .poll(() => diwaliReel.evaluate((video: HTMLVideoElement) => video.currentTime))
+    .toBeGreaterThan(0);
+  await expect(postViewer.getByText('Kalyani Chauhan · Babul')).toBeVisible();
+  await expect(like).toHaveText('165');
+  await expect(postActions.getByRole('link', { name: 'Comment on Instagram' })).toHaveText('7');
+  await expect(postActions.getByRole('link', { name: 'Repost on Instagram' })).toHaveText('7');
+  await expect(postActions.getByRole('button', { name: 'Share invitation' })).toHaveText('20');
+  await postViewer.getByRole('button', { name: 'Back to posts' }).click();
+  await expect(diwaliReel).toHaveCount(0);
+  await expect(diwaliPost).toBeFocused();
+  await monogramPost.click();
+  await expect(postViewer.locator('.viewer-media img')).toHaveAttribute(
+    'src',
+    '/photos/peacocks.webp'
+  );
+  await postViewer.getByRole('button', { name: 'Back to posts' }).click();
+  await expect(postViewer).toBeHidden();
+  await expect(monogramPost).toBeFocused();
+  await firstPost.press('Enter');
+  await expect(postViewer).toBeVisible();
+  await expect(like).toHaveAttribute('aria-pressed', 'true');
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
+  await expect(postViewer).toBeHidden();
+  await expect(page).toHaveURL(invitationUrl);
+  await expect(instagram.locator('.stats dd')).toHaveText(['5', '102', '2']);
+  await story.getByLabel('View photo 2').click();
+  await story.getByLabel('Enlarge photo').click();
+  await expect(story.locator('dialog img')).toHaveAttribute('src', '/photos/lakeside.webp');
   await page.keyboard.press('ArrowLeft');
-  await expect(page.locator('dialog img')).toHaveAttribute('src', '/photos/entrance.webp');
+  await expect(story.locator('dialog img')).toHaveAttribute('src', '/photos/entrance.webp');
   await page.keyboard.press('Escape');
   await page.locator('.crest').scrollIntoViewIfNeeded();
   await page.locator('.crest').evaluate((img: HTMLImageElement) => img.decode());
