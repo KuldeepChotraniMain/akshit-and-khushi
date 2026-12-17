@@ -58,7 +58,16 @@ for (const [width, height] of [
       await el.scrollIntoViewIfNeeded();
       await expect(el).toHaveCSS('opacity', '1');
     }
-    await expect(page.locator('.thanks a')).toHaveAttribute('href', /^https:\/\/wa.me\//);
+    await expect(page.getByRole('link', { name: 'Share on WhatsApp' })).toHaveAttribute(
+      'href',
+      /^https:\/\/wa.me\//
+    );
+    const footer = page.locator('.thanks .create-yours');
+    await expect(footer.getByRole('heading', { name: 'Create Yours' })).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'socialmyevents.com' })).toHaveAttribute(
+      'href',
+      'https://socialmyevents.com'
+    );
     expect(await overflow()).toBe(false);
     expect(errors).toEqual([]);
   });

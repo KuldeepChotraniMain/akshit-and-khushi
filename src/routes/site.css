@@ -237,6 +237,23 @@ header p {
 .thanks .gold-button {
   margin-top: 1em;
 }
+.create-yours {
+  position: absolute;
+  inset-inline: 12%;
+  bottom: 9cqw;
+  color: var(--champagne);
+  text-shadow: 0 1px 3px var(--night), 0 0 10px var(--night);
+}
+.create-yours h3 {
+  margin-bottom: 0.25em;
+}
+.create-yours > div {
+  translate: 0 -0.25em;
+}
+.create-yours a {
+  font-style: italic;
+  text-underline-offset: 0.18em;
+}
 @keyframes rise {
   from {
     opacity: 0;

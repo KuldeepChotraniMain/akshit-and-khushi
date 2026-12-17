@@ -168,6 +168,10 @@
               Share on WhatsApp
             </a>
           </div>
+          <footer class="create-yours">
+            <h3>Create Yours</h3>
+            <div>Contact: <a href="https://socialmyevents.com">socialmyevents.com</a></div>
+          </footer>
         </section>
       {/if}
     </div>
