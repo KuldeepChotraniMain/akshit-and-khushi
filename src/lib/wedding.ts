@@ -24,6 +24,21 @@ export const wedding = {
       src: '/photos/lakeside.webp',
       thumb: '/photos/lakeside-thumb.webp',
       alt: 'Khushi and Akshit in white, smiling by the lake'
+    },
+    {
+      src: '/photos/under-the-tree.webp',
+      thumb: '/photos/under-the-tree-thumb.webp',
+      alt: 'Khushi and Akshit smiling at each other under a tree with a bouquet of white flowers'
+    },
+    {
+      src: '/photos/evening-terrace.webp',
+      thumb: '/photos/evening-terrace-thumb.webp',
+      alt: 'Khushi and Akshit standing together on a terrace with city lights behind them'
+    },
+    {
+      src: '/photos/flower-lined-walk.webp',
+      thumb: '/photos/flower-lined-walk-thumb.webp',
+      alt: 'Khushi and Akshit walking hand in hand beneath pink and white flowers'
     }
   ] as Portrait[],
   crest: '/photos/peacocks.webp',
