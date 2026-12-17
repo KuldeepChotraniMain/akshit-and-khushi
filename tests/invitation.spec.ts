@@ -25,14 +25,10 @@ for (const [width, height] of [
     await expect(page.locator('h1')).toContainText('Akshit Dani');
     await page.getByRole('link', { name: 'Scroll' }).click();
     await expect(page.locator('.families')).toBeInViewport();
-    await page.getByRole('button', { name: /Tap to break/ }).click();
-    await expect(page.locator('.letter article')).toContainText('the beginning of our forever');
     await expect(page.locator('h2')).toHaveText([
       'Our Families',
-      'A Sealed Note',
       'The Celebrations',
       'Save the Date',
-      'Dress Code',
       'Wedding Location',
       'Our Story',
       'RSVP',
@@ -104,9 +100,7 @@ test('RSVP validation, failure recovery and durable attendance records', async (
   }
 });
 
-test('one continuous entrance with music, function-specific attire, directions and photos', async ({
-  page
-}) => {
+test('one continuous entrance with music, directions and photos', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.evaluate(() => {
@@ -143,27 +137,6 @@ test('one continuous entrance with music, function-specific attire, directions a
   expect(status.loop).toBe(true);
   expect(status.duration).toBeCloseTo(230, 0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const attire = page.locator('.attire');
-  const picker = attire.getByRole('combobox');
-  await expect(picker).toHaveValue('0');
-  await expect(attire.locator('label span')).toHaveText('Haldi Carnival');
-  await expect(attire.locator('.colours')).toContainText('Yellow');
-  const schedule = await page
-    .locator('.event > div')
-    .evaluateAll((els) => els.map((el) => el.firstChild?.textContent?.trim()));
-  for (let i = 0; i < 8; i++) {
-    await expect(attire.locator('label span')).toHaveText(schedule[i]!);
-    await expect(attire.locator('img')).toHaveAttribute('src', '/attire/' + i + '.webp');
-    await expect(attire.locator('.colours span')).toHaveCount(5);
-    await attire.locator('img').scrollIntoViewIfNeeded();
-    await attire.locator('img').evaluate((el: HTMLImageElement) => el.decode());
-    await attire.getByLabel('Next function').click();
-  }
-  await expect(picker).toHaveValue('0');
-  await attire.getByLabel('Previous function').click();
-  await expect(picker).toHaveValue('7');
-  await picker.selectOption({ label: 'Phere' });
-  await expect(attire.locator('h3')).toHaveText('Traditional Indian attire');
   await expect(page.locator('.location')).toContainText('Rupis Resort');
   await expect(page.locator('.place')).toHaveAttribute(
     'href',

@@ -6,9 +6,7 @@
   import Intro from '#lib/Intro.svelte';
   import Ambience from '#lib/Ambience.svelte';
   import Ornament from '#lib/Ornament.svelte';
-  import Letter from '#lib/Letter.svelte';
   import Events from '#lib/Events.svelte';
-  import Attire from '#lib/Attire.svelte';
   import Location from '#lib/Location.svelte';
   import Story from '#lib/Story.svelte';
   import Rsvp from '#lib/Rsvp.svelte';
@@ -119,9 +117,7 @@
             </div>
           {/each}
         </section>
-        <Letter />
         <Events />
-        <Attire />
         <Location />
         <Story />
         <Rsvp />
