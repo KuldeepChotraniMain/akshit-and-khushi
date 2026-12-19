@@ -132,7 +132,15 @@
               Your love, blessings and presence will make our special moments even more memorable.
             </p>
             <em>With Love,</em>
-            <strong>{couple}</strong>
+            <strong>{#if couple.startsWith('A')}<span class="signature-initial">A<svg
+                  aria-hidden="true"
+                  viewBox="0 0 100 100"
+                  fill="currentColor"
+                >
+                  <path d="M89 9C68 23 42 74 23 84C10 91 1 83 7 76C11 72 16 77 12 80C9 86 22 86 32 75C49 56 70 21 88 7Z" />
+                  <path d="M88 7Q92 5 91 10C85 30 70 66 72 79C73 88 82 81 89 72L90 74C78 91 61 94 62 79C63 64 78 29 88 7Z" />
+                  <path d="M27 61C24 49 48 55 64 54Q82 54 90 49C84 60 54 58 39 57Q30 56 27 61Z" />
+                </svg></span>{couple.slice(1)}{:else}{couple}{/if}</strong>
             <img
               class="crest"
               loading="lazy"

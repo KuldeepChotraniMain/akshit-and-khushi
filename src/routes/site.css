@@ -225,6 +225,18 @@ header p {
   display: block;
   margin: 0.15em 0;
 }
+.signature-initial {
+  display: inline-block;
+  position: relative;
+  width: 0.94em;
+  -webkit-text-fill-color: transparent;
+}
+.signature-initial svg {
+  position: absolute;
+  width: 1.09em;
+  left: 0;
+  top: -0.03em;
+}
 .thanks .crest {
   display: block;
   width: 56cqw;

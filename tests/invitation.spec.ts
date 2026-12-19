@@ -281,7 +281,7 @@ test('one continuous entrance with music, directions and photos', async ({ page 
   await expect(instagram.locator('.stats dd')).toHaveText(['5', '102', '2']);
   await story.getByLabel('View photo 2').click();
   await story.getByLabel('Enlarge photo').click();
-  await expect(story.locator('dialog img')).toHaveAttribute('src', '/photos/lakeside.webp');
+  await expect(story.locator('dialog img')).toHaveAttribute('src', '/photos/under-the-tree.webp');
   await page.keyboard.press('ArrowLeft');
   await expect(story.locator('dialog img')).toHaveAttribute('src', '/photos/entrance.webp');
   await page.keyboard.press('Escape');
